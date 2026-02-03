@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Pro | TechTemp Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Outfit:wght@300;400;700&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #020617;
+            --accent: #fbbf24; /* Warm Pet-Friendly Orange */
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 20px 5%;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .nav-back { text-decoration: none; color: var(--accent); font-weight: bold; transition: 0.3s; }
+        .nav-back:hover { text-shadow: 0 0 10px var(--accent); }
+
+        .master-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 85vh;
+        }
+
+        .code-side, .preview-side {
+            background: #000;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .toolbar {
+            padding: 15px 20px;
+            background: var(--glass);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        pre {
+            margin: 0;
+            padding: 20px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #94a3b8;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+
+        @media (max-width: 1100px) {
+            .master-grid { grid-template-columns: 1fr; height: auto; }
+            .code-side, .preview-side { height: 600px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-meta">
+        <a href="main-page.html" class="nav-back">← Back to Gallery</a>
+        <h2 style="font-family: 'Fredoka';">Paws & Whiskers V1.0</h2>
+    </div>
+
+    <div class="master-grid">
+        <div class="code-side">
+            <div class="toolbar">
+                <span>Template Source (HTML/CSS)</span>
+                <button class="copy-btn" onclick="copyCode()">Copy Full Template</button>
+            </div>
+            <pre id="templateCode">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet"&gt;
+    &lt;style&gt;
+        :root {
+            --primary: #f97316;
+            --soft-cream: #fffaf5;
+            --dark: #431407;
+            --text: #7c2d12;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--soft-cream); }
+
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .logo { font-family: 'Fredoka'; font-size: 1.8rem; color: var(--primary); }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 25px; font-weight: 600; }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 8%;
+            gap: 50px;
+        }
+        .hero-text h1 { font-family: 'Fredoka'; font-size: 4rem; color: var(--dark); line-height: 1.1; margin-bottom: 20px; }
+        .hero-text p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.8; }
+        
+        .hero-img {
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Organic Pet Shape */
+            border: 8px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .cta-btn {
+            padding: 18px 40px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+            transition: 0.3s;
+        }
+        .cta-btn:hover { transform: scale(1.05); }
+
+        .services { padding: 80px 8%; text-align: center; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+        .s-card { background: white; padding: 40px; border-radius: 30px; transition: 0.3s; }
+        .s-card:hover { background: #fff1e6; }
+        .s-card h3 { font-family: 'Fredoka'; margin-bottom: 10px; color: var(--primary); }
+
+        @media (max-width: 800px) {
+            .hero { flex-direction: column; text-align: center; }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;div class="logo"&gt;Paws&amp;Whiskers&lt;/div&gt;
+        &lt;div class="nav-links"&gt;
+            &lt;a href="#"&gt;Care&lt;/a&gt;
+            &lt;a href="#"&gt;Training&lt;/a&gt;
+            &lt;a href="#"&gt;Shop&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;header class="hero"&gt;
+        &lt;div class="hero-text"&gt;
+            &lt;h1&gt;Happy Pets, &lt;br&gt; Happy Home.&lt;/h1&gt;
+            &lt;p&gt;Providing premium care, grooming, and love for your furry family members.&lt;/p&gt;
+            &lt;a href="#" class="cta-btn"&gt;Book a Groom&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div class="hero-img"&gt;&lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;section class="services"&gt;
+        &lt;h2 style="font-family: 'Fredoka'; font-size: 2.5rem;"&gt;Our Pet Services&lt;/h2&gt;
+        &lt;div class="service-grid"&gt;
+            &lt;div class="s-card"&gt;
+                &lt;h3&gt;Daycare&lt;/h3&gt;
+                &lt;p&gt;Safe and fun social environment for your pets.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="s-card"&gt;
+                &lt;h3&gt;Vet Clinic&lt;/h3&gt;
+                &lt;p&gt;Expert health checkups and vaccinations.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="s-card"&gt;
+                &lt;h3&gt;Grooming&lt;/h3&gt;
+                &lt;p&gt;Stylish cuts and soothing pet spa treatments.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </pre>
+        </div>
+
+        <div class="preview-side">
+            <div class="toolbar">
+                <span>Live Preview Window</span>
+            </div>
+            <iframe id="livePreview"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function copyCode() {
+            const code = document.getElementById('templateCode').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerText = "✓ COPIED";
+                setTimeout(() => {
+                    btn.innerText = "Copy Full Template";
+                }, 2000);
+            });
+        }
+
+        window.onload = function() {
+            const code = document.getElementById('templateCode').innerText;
+            const iframe = document.getElementById('livePreview').contentWindow.document;
+            iframe.open();
+            iframe.write(code);
+            iframe.close();
+        };
+    </script>
+</body>
+</html>
